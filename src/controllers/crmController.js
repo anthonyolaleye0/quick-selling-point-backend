@@ -90,7 +90,8 @@ const crmController = {
             ? `"${customer.name}" (${customer.phone || 'No phone'})`
             : `ID #${id}`;
           const timestamp = new Date().toISOString();
-          const userId = req.body.user_id || 1;
+          const userId =
+            req.body?.user_id || req.query?.user_id || req.user?.id || 1;
           const descriptionText = `Deleted customer: ${customerDetails}`;
 
           await logAudit(
